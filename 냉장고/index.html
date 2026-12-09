@@ -9,6 +9,7 @@
     :root{--ink:#25332c;--muted:#77837b;--line:#e6e9df;--paper:#fff;--canvas:#f7f8f2;--green:#3c7958;--green-dark:#285b40;--mint:#e8f2e8;--yellow:#fff3d6;--red:#fff0ed;--shadow:0 12px 35px #283b2b0d}
     *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:36px 22px 70px}
     header{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:26px}.eyebrow{color:var(--green);font-size:12px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}h1{margin:5px 0;font-size:clamp(27px,4vw,38px);letter-spacing:-.05em}header p{margin:5px 0 0;color:var(--muted)}.today{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;color:var(--muted);font-size:13px;white-space:nowrap}
+    .app-switch{display:flex;gap:8px;margin:-8px 0 22px;padding:5px;background:#ffffffc7;border:1px solid var(--line);border-radius:14px;width:max-content;max-width:100%}.app-switch a{display:block;padding:8px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:800}.app-switch a:hover{background:#f2f8f5;color:var(--green)}.app-switch a[aria-current="page"]{background:var(--green);color:#fff;box-shadow:0 3px 8px #3c79582e}
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}.stat{padding:17px 20px}.stat span{display:block;color:var(--muted);font-size:13px;font-weight:700}.stat strong{display:block;font-size:27px;letter-spacing:-.04em;margin-top:3px}.stat small{font-size:13px;color:var(--muted);font-weight:600}.stat.alert strong{color:#bd624b}
     .layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:18px;align-items:start}.panel{padding:21px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.panel h2{font-size:18px;margin:0;letter-spacing:-.03em}.count{font-size:12px;color:var(--muted);background:#f1f3ed;border-radius:20px;padding:5px 10px;font-weight:750}
     .toolbar{display:flex;gap:9px;margin-bottom:13px}.search{flex:1;min-width:0}.field,.search{height:42px;border:1px solid var(--line);background:#fff;border-radius:11px;padding:0 12px;color:var(--ink);outline:none}.field:focus,.search:focus{border-color:#7ca889;box-shadow:0 0 0 3px #3c79581a}.toolbar select{width:145px}
@@ -26,6 +27,10 @@
       <div><div class="eyebrow">KITCHEN NOTE</div><h1>냉장고 살림노트 🥬</h1><p>먹을 것은 제때 챙기고, 필요한 것은 빠짐없이 준비해요.</p></div>
       <div class="today" id="today"></div>
     </header>
+    <nav class="app-switch" aria-label="앱 페이지 선택">
+      <a href="../">루틴·지출</a>
+      <a href="./" aria-current="page">냉장고·장보기</a>
+    </nav>
     <section class="stats" aria-label="냉장고 요약">
       <div class="stat"><span>냉장고에 있는 식자재</span><strong id="totalCount">0</strong><small>종류</small></div>
       <div class="stat alert"><span>먼저 먹어야 해요</span><strong id="soonCount">0</strong><small>3일 이내 또는 기한 지남</small></div>
