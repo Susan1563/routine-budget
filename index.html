@@ -36,6 +36,10 @@
 
   /* ---------- header ---------- */
   header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+  .app-switch{display:flex;gap:8px;margin:-8px 0 22px;padding:5px;background:rgba(255,255,255,.76);border:1px solid var(--line);border-radius:14px;width:max-content;max-width:100%}
+  .app-switch a{display:block;padding:8px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:800}
+  .app-switch a:hover{background:#f2f8f5;color:var(--emerald)}
+  .app-switch a[aria-current="page"]{background:var(--emerald);color:#fff;box-shadow:0 3px 8px rgba(15,118,110,.18)}
   .title-block h1{
     margin:0;font-family:"Nanum Myeongjo","바탕",Batang,"Times New Roman",serif;
     font-size:clamp(25px,3.2vw,36px);letter-spacing:-1px;color:var(--emerald);line-height:1.22;
@@ -254,6 +258,10 @@
       <b id="todayLabel">-</b>
     </div>
   </header>
+  <nav class="app-switch" aria-label="앱 페이지 선택">
+    <a href="./" aria-current="page">루틴·지출</a>
+    <a href="./냉장고/">냉장고·장보기</a>
+  </nav>
 
   <div class="grid">
     <!-- ============ 루틴 ============ -->
