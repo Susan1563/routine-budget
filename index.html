@@ -36,10 +36,6 @@
 
   /* ---------- header ---------- */
   header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
-  .app-switch{display:flex;gap:8px;margin:-8px 0 22px;padding:5px;background:rgba(255,255,255,.76);border:1px solid var(--line);border-radius:14px;width:max-content;max-width:100%}
-  .app-switch a{display:block;padding:8px 14px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:800}
-  .app-switch a:hover{background:#f2f8f5;color:var(--emerald)}
-  .app-switch a[aria-current="page"]{background:var(--emerald);color:#fff;box-shadow:0 3px 8px rgba(15,118,110,.18)}
   .title-block h1{
     margin:0;font-family:"Nanum Myeongjo","바탕",Batang,"Times New Roman",serif;
     font-size:clamp(25px,3.2vw,36px);letter-spacing:-1px;color:var(--emerald);line-height:1.22;
@@ -143,7 +139,8 @@
     display:flex;align-items:center;justify-content:space-between;gap:12px;
     padding:11px 12px;border-radius:14px;background:#fdfbf3;border:1px solid rgba(15,118,110,.09);
   }
-  .ex-left{display:flex;align-items:center;gap:10px;min-width:0}
+  .ex-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+  .ex-left > div{min-width:0;flex:1}
   .cat-chip{
     flex:none;font-size:11.5px;font-weight:900;padding:5px 9px;border-radius:999px;letter-spacing:-.2px;
     background:#eef2f1;color:#41605a;white-space:nowrap;
@@ -154,7 +151,7 @@
   .cat-chip[data-cat="건강·의료"]{background:#dff5ea;color:#047857}
   .cat-chip[data-cat="교육·자녀"]{background:#fde8e8;color:#b91c1c}
   .cat-chip[data-cat="기타"]{background:#eceff1;color:#475569}
-  .ex-name{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ex-name{font-size:14.5px;font-weight:700;line-height:1.35;word-break:keep-all;overflow-wrap:break-word}
   .ex-date{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:1px}
   .ex-right{display:flex;align-items:center;gap:4px;flex:none}
   .ex-amt{font-size:15px;font-weight:900;color:var(--emerald);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -182,6 +179,34 @@
   .cat-amt{font-size:12.5px;font-weight:800;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .cat-amt b{color:var(--emerald);font-size:13px}
 
+  /* ---------- 기간 선택 (주간/월간) ---------- */
+  .period-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:4px 0 16px}
+  .mode-switch{display:flex;gap:4px;background:#eef4ec;border-radius:15px;padding:4px}
+  .mode-btn{
+    appearance:none;border:0;background:transparent;font:inherit;font-weight:900;font-size:16px;
+    color:#5b6f6a;padding:11px 22px;border-radius:12px;cursor:pointer;min-width:88px;transition:.16s;
+  }
+  .mode-btn:hover{color:var(--emerald)}
+  .mode-btn.active{background:#fff;color:var(--emerald);box-shadow:0 4px 12px rgba(15,60,54,.14)}
+  .period-nav{display:flex;gap:6px;align-items:center}
+  .nav-btn{
+    appearance:none;cursor:pointer;font:inherit;font-weight:900;font-size:15px;
+    color:var(--emerald);background:#fff;border:1.5px solid rgba(15,118,110,.3);
+    border-radius:13px;padding:11px 13px;min-height:48px;white-space:nowrap;transition:.16s;
+  }
+  .nav-btn:hover{background:#f1faf7}
+  .nav-btn.today{color:#8a5a10;background:#fff6df;border-color:rgba(220,160,40,.42)}
+  .nav-btn.today.current{color:#fff;background:linear-gradient(160deg,var(--emerald-2),var(--emerald));border-color:transparent;box-shadow:0 6px 14px rgba(15,118,110,.25)}
+  .list-toolbar{display:flex;justify-content:flex-end;margin:-4px 0 12px}
+  .toggle-all{
+    display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none;
+    font-size:14px;font-weight:800;color:#41605a;background:#fff;border:1.5px solid var(--line);
+    border-radius:999px;padding:9px 16px;min-height:44px;
+  }
+  .toggle-all:hover{border-color:rgba(15,118,110,.35)}
+  .toggle-all input{width:20px;height:20px;accent-color:var(--emerald);margin:0;cursor:pointer}
+  .toggle-all input:checked + span{color:var(--emerald)}
+
   /* ---------- footer actions ---------- */
   .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
   .note{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;margin-top:14px;line-height:1.6}
@@ -202,6 +227,11 @@
     header.top{align-items:stretch}
     .today-badge{text-align:left}
     .form{grid-template-columns:1fr}
+    .period-bar{gap:8px}
+    .mode-switch{width:100%}
+    .mode-btn{flex:1;font-size:16px;padding:12px 0;min-width:0}
+    .period-nav{width:100%}
+    .period-nav .nav-btn{flex:1;padding:12px 4px;font-size:14.5px}
     .cat-row{grid-template-columns:64px 1fr 92px;gap:8px}
     .cat-name{font-size:11.5px}
     .cat-amt{font-size:11.5px}
@@ -224,10 +254,6 @@
       <b id="todayLabel">-</b>
     </div>
   </header>
-  <nav class="app-switch" aria-label="앱 페이지 선택">
-    <a href="./" aria-current="page">루틴·지출</a>
-    <a href="./냉장고/">냉장고·장보기</a>
-  </nav>
 
   <div class="grid">
     <!-- ============ 루틴 ============ -->
@@ -295,22 +321,40 @@
     <!-- ============ 지출 목록 ============ -->
     <section class="card">
       <div class="card-head">
-        <h2><span class="ico">📒</span> 이번 주 기록</h2>
+        <h2><span class="ico">📒</span> <span id="listTitle">이번 주 기록</span></h2>
         <span class="cat-chip" style="background:#e6f6f2;color:#0f766e" id="listCount">0건</span>
       </div>
-      <p class="card-sub">잘못 적은 내역은 ✕ 로 지울 수 있어요.</p>
+      <p class="card-sub" id="listSub">이번 주 내역이에요. 잘못 적은 내역은 ✕ 로 지울 수 있어요.</p>
+      <div class="list-toolbar">
+        <label class="toggle-all" for="showAll">
+          <input type="checkbox" id="showAll" />
+          <span>전체 기간 보기</span>
+        </label>
+      </div>
       <ul class="ex-list" id="exList"></ul>
     </section>
 
     <!-- ============ 주간 요약 ============ -->
     <section class="card">
       <div class="card-head">
-        <h2><span class="ico">📊</span> 주간 요약 &amp; 카테고리별 합계</h2>
+        <h2><span class="ico">📊</span> 지출 요약 &amp; 카테고리별 합계</h2>
       </div>
-      <p class="card-sub">월요일부터 오늘까지 기록을 자동으로 모았습니다.</p>
+      <p class="card-sub">주간·월간을 골라 기간별 합계를 볼 수 있어요.</p>
+
+      <div class="period-bar">
+        <div class="mode-switch" role="group" aria-label="기간 모드 선택">
+          <button type="button" class="mode-btn active" data-mode="week" aria-pressed="true">주간</button>
+          <button type="button" class="mode-btn" data-mode="month" aria-pressed="false">월간</button>
+        </div>
+        <div class="period-nav">
+          <button type="button" class="nav-btn" id="prevPeriod" aria-label="이전 기간">◀ 이전</button>
+          <button type="button" class="nav-btn today" id="thisPeriod">이번 주</button>
+          <button type="button" class="nav-btn" id="nextPeriod" aria-label="다음 기간">다음 ▶</button>
+        </div>
+      </div>
 
       <div class="sum-top-box">
-        <span>이번 주 총 지출</span>
+        <span id="sumLabel">이번 주 총 지출</span>
         <b id="weekTotal">0원</b>
         <small id="weekRange">-</small>
       </div>
@@ -372,6 +416,54 @@
   }
   function md(d){ return (d.getMonth() + 1) + "/" + d.getDate(); }
   var WEEKDAY = ["일", "월", "화", "수", "목", "금", "토"];
+
+  /* ---------- 기간(주간/월간) 보기 상태 ----------
+     ※ 화면 보기 상태만 메모리에 두고 저장하지 않습니다.
+        localStorage 키(KEY)와 저장 구조는 그대로입니다. */
+  var view = { mode: "week", anchor: mondayOf(new Date()) }; // week: 그 주 월요일 / month: 그 달 1일
+
+  function monthStart(d){ return new Date(d.getFullYear(), d.getMonth(), 1); }
+  function addDays(d, n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function addMonths(d, n){ return new Date(d.getFullYear(), d.getMonth() + n, 1); }
+  function monthDay(d){ return (d.getMonth() + 1) + "월 " + d.getDate() + "일"; }
+
+  function periodRange(){
+    if (view.mode === "month"){
+      var first = monthStart(view.anchor);
+      var last = new Date(first.getFullYear(), first.getMonth() + 1, 0);
+      return { start: ymd(first), end: ymd(last), first: first, last: last };
+    }
+    var mon = mondayOf(view.anchor);
+    var sun = addDays(mon, 6);
+    return { start: ymd(mon), end: ymd(sun), first: mon, last: sun };
+  }
+
+  function periodTitle(){
+    var r = periodRange();
+    if (view.mode === "month"){
+      return r.first.getFullYear() + "년 " + (r.first.getMonth() + 1) + "월";
+    }
+    return md(r.first) + "(" + WEEKDAY[r.first.getDay()] + ") ~ " + md(r.last) + "(" + WEEKDAY[r.last.getDay()] + ")";
+  }
+
+  function isCurrentPeriod(){
+    var now = new Date();
+    if (view.mode === "month"){
+      return view.anchor.getFullYear() === now.getFullYear() && view.anchor.getMonth() === now.getMonth();
+    }
+    return ymd(mondayOf(view.anchor)) === ymd(mondayOf(now));
+  }
+
+  function expensesIn(range){
+    return state.expenses.filter(function(x){ return x.date >= range.start && x.date <= range.end; });
+  }
+
+  // 지출을 추가했을 때처럼, 그 날짜가 속한 주/월로 보기를 맞춰 줍니다.
+  function focusPeriodOf(dateStr){
+    var d = parseYmd(dateStr);
+    if (!d) return;
+    view.anchor = (view.mode === "month") ? monthStart(d) : mondayOf(d);
+  }
 
   /* ---------- 상태 ---------- */
   var state = null;
@@ -522,17 +614,40 @@
   }
 
   function renderExpenses(){
-    var items = state.expenses.slice().sort(function(a, b){
+    var range = periodRange();
+    var showAll = document.getElementById("showAll").checked;
+
+    var sorted = state.expenses.slice().sort(function(a, b){
       if (a.date === b.date) return (b.created || 0) - (a.created || 0); // 같은 날은 최근 입력이 위로
       return a.date < b.date ? 1 : -1;
     });
+    var items = showAll ? sorted : sorted.filter(function(x){
+      return x.date >= range.start && x.date <= range.end;
+    });
+
+    // 제목·설명을 선택한 기간에 맞게
+    var titleEl = document.getElementById("listTitle");
+    var subEl = document.getElementById("listSub");
+    if (showAll){
+      titleEl.textContent = "전체 기록";
+      subEl.textContent = "전체 기간의 기록을 모두 보여 주고 있어요. 잘못 적은 내역은 ✕ 로 지울 수 있어요.";
+    } else if (view.mode === "month"){
+      titleEl.textContent = isCurrentPeriod() ? "이번 달 기록" : "선택한 달 기록";
+      subEl.textContent = periodTitle() + " 내역이에요. 잘못 적은 내역은 ✕ 로 지울 수 있어요.";
+    } else {
+      titleEl.textContent = isCurrentPeriod() ? "이번 주 기록" : "선택한 주 기록";
+      subEl.textContent = periodTitle() + " 내역이에요. 잘못 적은 내역은 ✕ 로 지울 수 있어요.";
+    }
+
     exList.innerHTML = "";
     document.getElementById("listCount").textContent = items.length + "건";
 
     if (!items.length){
       var box = document.createElement("li");
       box.className = "empty";
-      box.textContent = "이번 주 기록이 없어요. 지출을 추가하거나 샘플 데이터를 채워 보세요.";
+      box.textContent = showAll
+        ? "아직 기록이 없어요. 지출을 추가하거나 샘플 데이터를 채워 보세요."
+        : "이 기간에는 기록이 없어요. ◀ 이전 · 다음 ▶ 으로 다른 기간을 보거나 ‘전체 기간 보기’를 눌러 보세요.";
       exList.appendChild(box);
       return;
     }
@@ -590,23 +705,24 @@
   /* ---------- 주간 요약 ---------- */
   var catBars = document.getElementById("catBars");
   function renderSummary(){
-    var today = new Date();
-    var mon = mondayOf(today);
-    var sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
-    var start = ymd(mon), end = ymd(sun);
+    var range = periodRange();
+    var items = expensesIn(range);
+    var total = items.reduce(function(s, x){ return s + x.amount; }, 0);
+    var current = isCurrentPeriod();
 
-    var week = state.expenses.filter(function(x){
-      return x.date >= start && x.date <= end;
-    });
-    var total = week.reduce(function(s, x){ return s + x.amount; }, 0);
-
+    document.getElementById("sumLabel").textContent = (view.mode === "month")
+      ? (current ? "이번 달 총 지출" : "선택한 달 총 지출")
+      : (current ? "이번 주 총 지출" : "선택한 주 총 지출");
     document.getElementById("weekTotal").textContent = won(total);
     document.getElementById("weekRange").textContent =
-      md(mon) + "(" + WEEKDAY[mon.getDay()] + ") ~ " + md(sun) + "(" + WEEKDAY[sun.getDay()] + ") · " + week.length + "건 기록";
+      (view.mode === "month"
+        ? monthDay(range.first) + "(" + WEEKDAY[range.first.getDay()] + ") ~ " + monthDay(range.last) + "(" + WEEKDAY[range.last.getDay()] + ")"
+        : md(range.first) + "(" + WEEKDAY[range.first.getDay()] + ") ~ " + md(range.last) + "(" + WEEKDAY[range.last.getDay()] + ")")
+      + " · " + items.length + "건 기록";
 
     var sums = {};
     CATS.forEach(function(c){ sums[c] = 0; });
-    week.forEach(function(x){ sums[x.cat] = (sums[x.cat] || 0) + x.amount; });
+    items.forEach(function(x){ sums[x.cat] = (sums[x.cat] || 0) + x.amount; });
 
     var topCat = null, topAmt = 0;
     CATS.forEach(function(c){
@@ -706,11 +822,68 @@
     itemEl.value = "";
     amtEl.value = "";
     save();
+    focusPeriodOf(date);      // 넣은 날짜가 속한 주/월로 화면을 맞춤
+    syncPeriodUI();
     renderExpenses();
     renderSummary();
     toast("지출을 기록했어요 · " + won(amount));
     itemEl.focus();
   }
+
+  /* ---------- 기간 이동 (◀ 이전 / 이번 주·이번 달 / 다음 ▶) ---------- */
+  function syncPeriodUI(){
+    var btns = document.querySelectorAll(".mode-btn");
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute("data-mode") === view.mode;
+      btns[i].classList.toggle("active", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var todayBtn = document.getElementById("thisPeriod");
+    todayBtn.textContent = (view.mode === "month") ? "이번 달" : "이번 주";
+    todayBtn.classList.toggle("current", isCurrentPeriod());
+  }
+
+  function refreshPeriod(){
+    syncPeriodUI();
+    renderExpenses();
+    renderSummary();
+  }
+
+  (function bindPeriodControls(){
+    var modeBtns = document.querySelectorAll(".mode-btn");
+    for (var i = 0; i < modeBtns.length; i++){
+      modeBtns[i].addEventListener("click", function(){
+        var m = this.getAttribute("data-mode");
+        if (m === view.mode) return;
+        view.mode = m;
+        view.anchor = (m === "month") ? monthStart(new Date()) : mondayOf(new Date());
+        refreshPeriod();
+      });
+    }
+
+    document.getElementById("prevPeriod").addEventListener("click", function(){
+      view.anchor = (view.mode === "month")
+        ? addMonths(view.anchor, -1)
+        : addDays(mondayOf(view.anchor), -7);
+      refreshPeriod();
+    });
+
+    document.getElementById("nextPeriod").addEventListener("click", function(){
+      view.anchor = (view.mode === "month")
+        ? addMonths(view.anchor, 1)
+        : addDays(mondayOf(view.anchor), 7);
+      refreshPeriod();
+    });
+
+    document.getElementById("thisPeriod").addEventListener("click", function(){
+      view.anchor = (view.mode === "month") ? monthStart(new Date()) : mondayOf(new Date());
+      refreshPeriod();
+    });
+
+    document.getElementById("showAll").addEventListener("change", function(){
+      renderExpenses();
+    });
+  })();
 
   document.getElementById("fillSample").addEventListener("click", function(){
     var samples = sampleExpenses();
@@ -732,6 +905,7 @@
 
   function renderAll(){
     renderRoutines();
+    syncPeriodUI();
     renderExpenses();
     renderSummary();
   }
